@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ბილიკი — ლაშქრობები საქართველოში</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap">
+
+  <style>
+    :root {
+      --bg: #0f1713;
+      --surface: #18231d;
+      --card: #1f2e26;
+      --text: #eef3ef;
+      --muted: #a3b3a8;
+      --accent: #6fcf97;
+      --accent-dark: #4fae78;
+      --border: #2c4035;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ნავიგაცია */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 19, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px clamp(20px, 5vw, 64px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* მთავარი ბანერი (Hero) */
+    .hero {
+      min-height: 78vh;
+      background:
+        linear-gradient(to bottom, rgba(15, 23, 19, 0.45), rgba(15, 23, 19, 0.95)),
+        url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero span {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      max-width: 18ch;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 52ch;
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b120e;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    /* სექციები */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 40px);
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* ფილტრები */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b120e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* მარშრუტების ბადე */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: rgba(111, 207, 151, 0.14);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* რჩევები */
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .tip-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .tip-box h3 {
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .tip-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* რეგისტრაციის ფორმა */
+    .join-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(24px, 4vw, 42px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    #status-msg {
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* ფუტერი */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .join-box {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">ბილიკი</a>
+    <nav>
+      <a href="#trails">მარშრუტები</a>
+      <a href="#tips">რჩევები</a>
+      <a href="#join">შემოგვიერთდი</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span>აღმოაჩინე საქართველო</span>
+    <h1>ყოველი მწვერვალი ერთი ნაბიჯით იწყება</h1>
+    <p>შეარჩიე შენზე მორგებული სალაშქრო მარშრუტი — მარტივი გასეირნებიდან მაღალმთიან უღელტეხილებამდე.</p>
+    <a href="#trails" class="btn">მარშრუტების ნახვა</a>
+  </section>
+
+  <main>
+    <!-- მარშრუტები -->
+    <section id="trails">
+      <h2 class="section-title">პოპულარული მარშრუტები</h2>
+      <p class="section-subtitle">გაფილტრე სირთულის მიხედვით</p>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterTrails('all', this)">ყველა</button>
+        <button class="filter-btn" onclick="filterTrails('easy', this)">მარტივი</button>
+        <button class="filter-btn" onclick="filterTrails('medium', this)">საშუალო</button>
+        <button class="filter-btn" onclick="filterTrails('hard', this)">რთული</button>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-level="easy">
+          <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=800&q=80" alt="ჯვრის მონასტერი და ბილიკი">
+          <div class="card-body">
+            <span class="badge">მარტივი</span>
+            <h3>არმაზის ხეობა</h3>
+            <p>თბილისთან ახლოს მდებარე ტყიანი ბილიკი, იდეალური შაბათ-კვირის გასეირნებისთვის.</p>
+            <div class="meta">
+              <span>8 კმ</span>
+              <span>3 სთ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-level="medium">
+          <img src="https://images.unsplash.com/photo-1600240644455-3edc55c375fe?auto=format&fit=crop&w=800&q=80" alt="ყაზბეგის მთები">
+          <div class="card-body">
+            <span class="badge">საშუალო</span>
+            <h3>ტრუსოს ხეობა</h3>
+            <p>ტრავერტინები, მინერალური წყლები და თვალწარმტაცი ხედები ყაზბეგის რაიონში.</p>
+            <div class="meta">
+              <span>16 კმ</span>
+              <span>6 სთ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-level="hard">
+          <img src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=800&q=80" alt="სვანეთის მწვერვალები">
+          <div class="card-body">
+            <span class="badge">რთული</span>
+            <h3>ჭაუხის უღელტეხილი</h3>
+            <p>ჯუთადან როშკამდე მაღალმთიანი გადასვლა შთამბეჭდავი კლდოვანი პეიზაჟებით.</p>
+            <div class="meta">
+              <span>18 კმ</span>
+              <span>9 სთ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- რჩევები -->
+    <section id="tips">
+      <h2 class="section-title">რა წავიღოთ ლაშქრობაში</h2>
+      <p class="section-subtitle">4 მთავარი წესი უსაფრთხო და სასიამოვნო მოგზაურობისთვის</p>
+
+      <div class="tips">
+        <div class="tip-box">
+          <h3>01 · ფეხსაცმელი</h3>
+          <p>ჩაიცვი კომფორტული, წყალგაუმტარი სალაშქრო ფეხსაცმელი კარგი მოჭიდებით.</p>
+        </div>
+        <div class="tip-box">
+          <h3>02 · წყალი</h3>
+          <p>ერთდღიან მარშრუტზე მინიმუმ 1.5–2 ლიტრი წყალი აუცილებლად იქონიე.</p>
+        </div>
+        <div class="tip-box">
+          <h3>03 · ფენებად ჩაცმა</h3>
+          <p>მთაში ამინდი სწრაფად იცვლება — საწვიმარი და თბილი ჟაკეტი ზურგჩანთაში ჩადე.</p>
+        </div>
+        <div class="tip-box">
+          <h3>04 · სისუფთავე</h3>
+          <p>ბუნებაში არ დატოვო ნარჩენები. რაც აიტანე, ყველაფერი უკან ჩამოიტანე.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- რეგისტრაცია -->
+    <section id="join">
+      <div class="join-box">
+        <div>
+          <h2 class="section-title">შემოუერთდი შემდეგ გასვლას</h2>
+          <p class="section-subtitle">დატოვე საკონტაქტო ინფორმაცია და მარშრუტის არჩევისას დეტალებს გამოგიგზავნით.</p>
+        </div>
+
+        <form onsubmit="handleSubmit(event)">
+          <div>
+            <label for="username">სახელი</label>
+            <input type="text" id="username" placeholder="შეიყვანე სახელი" required>
+          </div>
+
+          <div>
+            <label for="trail-select">აირჩიე მარშრუტი</label>
+            <select id="trail-select">
+              <option value="არმაზის ხეობა">არმაზის ხეობა (მარტივი)</option>
+              <option value="ტრუსოს ხეობა">ტრუსოს ხეობა (საშუალო)</option>
+              <option value="ჭაუხის უღელტეხილი">ჭაუხის უღელტეხილი (რთული)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn">ჩაწერა ლაშქრობაზე</button>
+          <p id="status-msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 ბილიკი · შექმნილია ლექცია 4-ის დამოუკიდებელი სამუშაოსთვის</p>
+  </footer>
+
+  <script>
+    function filterTrails(level, btn) {
+      const cards = document.querySelectorAll('.card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      cards.forEach(card => {
+        if (level === 'all' || card.dataset.level === level) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('username').value;
+      const trail = document.getElementById('trail-select').value;
+      const status = document.getElementById('status-msg');
+      status.textContent = `მადლობა, ${name}! წარმატებით ჩაეწერე მარშრუტზე: ${trail}.`;
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>
